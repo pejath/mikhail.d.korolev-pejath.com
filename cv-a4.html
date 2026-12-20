@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mihail Korolev — Ruby on Rails Developer (A4 Print CV)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1815;
+    --ink-soft: #4a463f;
+    --ink-mute: #7a7468;
+    --paper: #faf6ef;
+    --rule: #c9c1b3;
+    --rule-soft: #e3ddd0;
+    --accent: #7a1f2b;
+    --accent-soft: #a8424f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html, body {
+    background: #ece6da;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .print-toolbar {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+  }
+
+  .print-toolbar a,
+  .print-toolbar button {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 4px 16px rgba(26, 24, 21, 0.08);
+  }
+
+  .print-toolbar button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 20px auto;
+    padding: 11mm 15mm 7mm 15mm;
+    background: var(--paper);
+    box-shadow: 0 12px 42px rgba(26, 24, 21, 0.14);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @media print {
+    html, body { background: var(--paper); }
+    .print-toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* Decorative corner mark */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 11mm;
+    right: 15mm;
+    width: 14mm;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* ───────── Header ───────── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 8mm;
+    padding-bottom: 4.5mm;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 5mm;
+  }
+
+  .name-block .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2.5mm;
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+
+  .name-block .eyebrow::after {
+    content: '';
+    height: 1px;
+    width: 18mm;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .name {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 42pt;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .name .surname {
+    font-style: normal;
+  }
+
+  .role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10pt;
+    font-weight: 400;
+    color: var(--ink-soft);
+    margin-top: 3mm;
+    letter-spacing: 0.01em;
+  }
+
+  .role span.dot {
+    color: var(--accent);
+    margin: 0 6px;
+  }
+
+  .contact {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  .contact a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .contact .label {
+    color: var(--ink-mute);
+    margin-right: 4px;
+  }
+
+  /* ───────── Body grid ───────── */
+  .body {
+    display: grid;
+    grid-template-columns: 50mm 1fr;
+    gap: 9mm;
+  }
+
+  /* ───────── Sidebar ───────── */
+  aside {
+    font-size: 8.8pt;
+  }
+
+  .side-group {
+    margin-bottom: 4mm;
+  }
+
+  .side-group h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.8mm;
+    padding-bottom: 1.2mm;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .side-group .row {
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .side-group .label {
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-top: 1.2mm;
+    margin-bottom: 0.5mm;
+    font-size: 8.3pt;
+  }
+
+  .side-group .label:first-child { margin-top: 0; }
+
+  .side-group .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2mm;
+    margin-top: 0.8mm;
+  }
+
+  .side-group .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.8pt;
+    padding: 0.6mm 1.8mm;
+    border: 1px solid var(--rule);
+    border-radius: 1mm;
+    color: var(--ink-soft);
+    background: rgba(255,255,255,0.4);
+    white-space: nowrap;
+  }
+
+  .side-group .pill.accent {
+    border-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* ───────── Main content ───────── */
+  main section { margin-bottom: 4mm; }
+  main section:last-child { margin-bottom: 0; }
+
+  main h2 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 16pt;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 2mm;
+    display: flex;
+    align-items: baseline;
+    gap: 4mm;
+  }
+
+  main h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule-soft);
+    margin-bottom: 3pt;
+  }
+
+  .profile p {
+    font-size: 9.3pt;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .profile p::first-letter {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 1.4em;
+    line-height: 1;
+    margin-right: 1px;
+  }
+
+  /* Jobs */
+  .job {
+    margin-bottom: 3mm;
+    page-break-inside: avoid;
+  }
+  .job:last-child { margin-bottom: 0; }
+
+  .job-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 4mm;
+    margin-bottom: 0.8mm;
+  }
+
+  .job-title {
+    font-size: 10.2pt;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .job-title .role {
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 9.8pt;
+    margin: 0;
+  }
+
+  .job-title .sep {
+    color: var(--accent);
+    margin: 0 4px;
+    font-weight: 400;
+  }
+
+  .job-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .job-meta .city {
+    color: var(--accent);
+  }
+
+  .job-summary {
+    color: var(--ink-soft);
+    font-size: 9pt;
+    line-height: 1.45;
+    margin-bottom: 1mm;
+  }
+
+  .projects {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.8mm;
+  }
+
+  .projects li {
+    position: relative;
+    padding-left: 4mm;
+    margin-bottom: 0.8mm;
+    color: var(--ink-soft);
+    font-size: 8.8pt;
+    line-height: 1.4;
+  }
+
+  .projects li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.5mm;
+    width: 1.8mm;
+    height: 1.8mm;
+    background: var(--accent);
+    transform: rotate(45deg);
+    opacity: 0.55;
+  }
+
+  .projects li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Education */
+  .edu {
+    margin-bottom: 1.5mm;
+  }
+  .edu:last-child { margin-bottom: 0; }
+
+  .edu-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 4mm;
+    margin-bottom: 0.5mm;
+  }
+
+  .edu-title {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .edu-degree {
+    color: var(--ink-soft);
+    font-size: 8.8pt;
+  }
+
+  .edu-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: right;
+  }
+
+  .edu-meta .city { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 2mm;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  footer .mark a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <a href="index.html">← Web CV</a>
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="page">
+
+    <header>
+      <div class="name-block">
+        <div class="eyebrow">Curriculum Vitae</div>
+        <h1 class="name"><span>Mihail</span> <span class="surname">Korolev</span></h1>
+        <div class="role">Ruby on Rails Developer<span class="dot">·</span>B2B SaaS &amp; Payments</div>
+      </div>
+      <div class="contact">
+        <div><span class="label">e</span><a href="mailto:mikhail.d.korolev@gmail.com">mikhail.d.korolev@gmail.com</a></div>
+        <div><span class="label">gh</span><a href="https://github.com/Pejath" target="_blank" rel="noopener noreferrer">github.com/Pejath</a></div>
+        <div><span class="label">in</span><a href="https://www.linkedin.com/in/pejath/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        <div><span class="label">→</span>Remote · Crypto pay ok</div>
+      </div>
+    </header>
+
+    <div class="body">
+
+      <aside>
+        <div class="side-group">
+          <h3>Core Stack</h3>
+          <span class="label">Language</span>
+          <div class="pills">
+            <span class="pill accent">Ruby</span>
+          </div>
+          <span class="label">Frameworks</span>
+          <div class="pills">
+            <span class="pill">Rails</span>
+            <span class="pill">Hotwire / Turbo</span>
+            <span class="pill">AngularJS (legacy)</span>
+          </div>
+          <span class="label">Databases</span>
+          <div class="pills">
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">Redis</span>
+          </div>
+        </div>
+
+        <div class="side-group">
+          <h3>APIs &amp; Data</h3>
+          <span class="label">Interfaces</span>
+          <div class="pills">
+            <span class="pill">GraphQL</span>
+            <span class="pill">REST</span>
+            <span class="pill">Webhooks</span>
+          </div>
+          <span class="label">Search</span>
+          <div class="pills">
+            <span class="pill">ElasticSearch</span>
+          </div>
+          <span class="label">Scraping</span>
+          <div class="pills">
+            <span class="pill">Nokogiri</span>
+            <span class="pill">XPath</span>
+          </div>
+        </div>
+
+        <div class="side-group">
+          <h3>Engineering</h3>
+          <span class="label">Testing</span>
+          <div class="pills">
+            <span class="pill">RSpec</span>
+            <span class="pill">FactoryBot</span>
+            <span class="pill">Faker</span>
+          </div>
+          <span class="label">Background</span>
+          <div class="pills">
+            <span class="pill">Sidekiq</span>
+            <span class="pill">ActiveJob</span>
+          </div>
+          <span class="label">Auth</span>
+          <div class="pills">
+            <span class="pill">Devise</span>
+            <span class="pill">Pundit</span>
+          </div>
+          <span class="label">Email</span>
+          <div class="pills">
+            <span class="pill">ActionMailer</span>
+          </div>
+        </div>
+
+        <div class="side-group">
+          <h3>Ops</h3>
+          <div class="pills">
+            <span class="pill">Git</span>
+            <span class="pill">Linux (Ubuntu)</span>
+            <span class="pill">SSH</span>
+            <span class="pill">CI/CD</span>
+            <span class="pill">RuboCop</span>
+          </div>
+        </div>
+
+        <div class="side-group">
+          <h3>Languages</h3>
+          <div class="row">
+            <strong style="color:var(--ink);">English</strong> — B2<br>
+            <strong style="color:var(--ink);">Russian</strong> — Native
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <section class="profile">
+          <h2>Profile</h2>
+          <p>Ruby on Rails developer with 2+ years of commercial experience building production-grade web applications. Specialised in B2B SaaS products, payment system integrations, and data extraction pipelines. Take full ownership of backend delivery from design to production, and work across the stack when needed. Open to remote opportunities; crypto compensation accepted.</p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+
+          <div class="job">
+            <div class="job-head">
+              <div class="job-title">
+                <span class="company">Tap2Pay</span><span class="sep">/</span><span class="role">RoR Developer</span>
+              </div>
+              <div class="job-meta">Jan 2024 — Aug 2024 <span class="city">· Remote</span></div>
+            </div>
+            <p class="job-summary">Sole developer responsible for both backend and frontend as the product expanded into the Philippine market. Contributed to the Xendit payment gateway integration — owned the majority of the webhook processing pipeline (event handling, signature verification, idempotency, retries). Built a suite of embeddable payment widgets in AngularJS for direct merchant website integration.</p>
+          </div>
+
+          <div class="job">
+            <div class="job-head">
+              <div class="job-title">
+                <span class="company">Machinio</span><span class="sep">/</span><span class="role">Web Scraper Developer</span>
+              </div>
+              <div class="job-meta">Apr 2023 — Aug 2023 <span class="city">· Remote</span></div>
+            </div>
+            <p class="job-summary">Developed and maintained scrapers for industrial equipment marketplaces using a proprietary Nokogiri-based framework that standardised parsers and normalised data to a unified format. Worked extensively with XPath selectors across varied DOM structures, including a custom parser for WordPress-based sites where generic approaches were not viable. Owned a dedicated portfolio of target sites.</p>
+          </div>
+
+          <div class="job">
+            <div class="job-head">
+              <div class="job-title">
+                <span class="company">Etacar Systems</span><span class="sep">/</span><span class="role">RoR Developer</span>
+              </div>
+              <div class="job-meta">Nov 2021 — Dec 2022</div>
+            </div>
+            <p class="job-summary">Worked across three projects in small backend teams at an outsourcing company:</p>
+            <ul class="projects">
+              <li><strong>Borgesi (Auction Platform).</strong> Backend developer in a 4-person team (2 frontend, 2 backend) on an online rare coin marketplace. Designed and shipped ElasticSearch-based indexing and filtering to power advanced product search and data retrieval.</li>
+              <li><strong>Mazepay (Spend Management).</strong> Designed GraphQL models and payment methods for a B2B system that issues virtual SWIFT cards for purchases. Achieved ~80% test coverage with RSpec in a 2-person backend team.</li>
+              <li><strong>Growthware.</strong> Sole backend developer (3-person team) on a B2B gamification platform for SMBs. Built sequential task-card logic with XP-based progression and unlock mechanics for business onboarding workflows.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="edu">
+            <div class="edu-head">
+              <div>
+                <div class="edu-title">Belarusian State University of Informatics and Radioelectronics</div>
+                <div class="edu-degree">Bachelor's Degree in Software Engineering — in progress</div>
+              </div>
+              <div class="edu-meta">Sept 2023 — Jun 2027</div>
+            </div>
+          </div>
+          <div class="edu">
+            <div class="edu-head">
+              <div>
+                <div class="edu-title">Minsk State Technological College</div>
+                <div class="edu-degree">Secondary Special Education — Computer Science</div>
+              </div>
+              <div class="edu-meta">Sept 2019 — Jun 2023</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      <div>Mihail Korolev · CV · 2026</div>
+      <div class="mark"><a href="mailto:mikhail.d.korolev@gmail.com">◆ mikhail.d.korolev@gmail.com</a></div>
+    </footer>
+
+  </div>
+</body>
+</html>
